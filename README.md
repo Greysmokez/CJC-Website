@@ -17,6 +17,8 @@ The **Continuous Jubilee Calendar (CJC)** is a free, open research project that 
 
 ## Start here
 
+**Have a specific question?** Use **[Find Your Answer](https://scripturescjc.com/find.html)**: type your question in your own words (or a passage like "Daniel 9:27") and it points you to the study that answers it. New papers are added to its index in `assets/find-index.js`.
+
 1. **[Could It Have Been Planned?](https://scripturescjc.com/could-it-have-been-planned.html)** Four empires, seven centuries, and a calendar no one controlled: the big picture in one short read.
 2. **[God's Clock: Messiah's Reading of Isaiah 61](https://scripturescjc.com/isaiah61-cjc-math.html)** The whole story in one walk-through: the decree of 457 BC, the anointing in AD 27, the cross in AD 30, and the Jubilee of AD 34.
 3. **[From Decree to Cross: Angel Gabriel's Message to Daniel](https://scripturescjc.com/decree2cross.html)** Daniel's seventy weeks worked out step by step, in three pages.

@@ -117,6 +117,13 @@
     .publication-context p{ margin:6px 0; font-size:.9rem; line-height:1.45; color:var(--ink-soft); }
     footer{ text-align:center; font-size:.88rem; color:var(--ink-soft); margin-top:28px; }
     @media (max-width:560px){ .wrap{ padding:20px 16px 64px; } h1{ font-size:1.6rem; } }
+    .find-box{ background:#fff; border:2px solid var(--gold); border-radius:10px; padding:16px 18px; margin:18px auto 22px; max-width:720px; text-align:center; }
+    .find-box h2{ font-family:'Spectral', serif; font-weight:600; font-size:1.45rem; margin:0 0 4px; color:var(--ink); }
+    .find-box p{ margin:0 0 10px; color:var(--ink-soft); font-size:.98rem; }
+    .find-form{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .find-form input{ flex:1 1 240px; font:inherit; font-size:1rem; padding:11px 12px; border:1px solid var(--gold-line); border-radius:8px; background:#fff; color:var(--ink); }
+    .find-form button{ font:inherit; font-weight:700; padding:11px 18px; border:0; border-radius:8px; background:var(--gold); color:#fff; cursor:pointer; }
+    .find-box .find-more{ display:inline-block; margin-top:8px; font-size:.95rem; color:var(--gold); font-weight:600; }
     .kit-title{ font-family:'Spectral', serif; font-weight:700; font-size:2rem; line-height:1.2; text-align:center; color:var(--ink); margin:34px 0 14px; padding-bottom:10px; border-bottom:2px solid var(--gold-line); letter-spacing:.01em; }
     @media (max-width:560px){ .kit-title{ font-size:1.6rem; margin-top:26px; } }
   </style>
@@ -130,6 +137,16 @@
     <h1 id="si-kit">Continuous Jubilee Calendar™ Reference Dataset for the Super Intelligence Era</h1>
     <p class="hero-meta"><strong>SI</strong> = Super Intelligence</p>
     <p class="hero-meta">Published by Chip Welsh — September 22, 2026</p>
+    <div class="find-box" id="find-your-answer">
+      <h2>Find Your Answer</h2>
+      <p>Have a Bible question? Type it in your own words, and see which study answers it.</p>
+      <form class="find-form" action="find.html" method="get" role="search">
+        <label for="findq" style="position:absolute;left:-9999px;">Your question</label>
+        <input id="findq" name="q" type="search" placeholder="e.g. When is the rapture?" />
+        <button type="submit">Find</button>
+      </form>
+      <a class="find-more" href="find.html">Or browse every study by topic →</a>
+    </div>
     <p class="hero-instructions">Use the buttons below to open an SI with the kit, or copy it yourself to paste into any SI assistant.</p>
     <h2 class="kit-title" id="scriptures-timeline">Scriptures Timeline</h2>
     <div class="kit-box">

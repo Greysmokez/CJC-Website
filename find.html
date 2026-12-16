@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Answer: Search the ScripturesCJC Bible Studies by Question</title>
+  <meta name="description" content="Type your Bible question and find the ScripturesCJC study that answers it: the rapture, the tribulation, Daniel's seventy weeks, the crucifixion date, what happens when we die, Revelation's seals, trumpets and bowls, and more." />
+  <link rel="canonical" href="https://scripturescjc.com/find.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Continuous Jubilee Calendar">
+  <meta property="og:title" content="Find Your Answer: Search the ScripturesCJC Bible Studies by Question">
+  <meta property="og:description" content="Type your Bible question and find the study that answers it.">
+  <meta property="og:url" content="https://scripturescjc.com/find.html">
+  <meta property="og:image" content="https://scripturescjc.com/assets/og/home.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Find Your Answer: Search the ScripturesCJC Bible Studies by Question">
+  <meta name="twitter:description" content="Type your Bible question and find the study that answers it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/article.css" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <style>
+    .home-link { display:inline-block; margin-bottom:14px; color:var(--gold); font-weight:600; text-decoration:none; }
+    .home-link:hover { text-decoration:underline; }
+    .search-box { display:flex; gap:8px; margin:18px 0 6px; flex-wrap:wrap; }
+    .search-box input { flex:1 1 260px; font:inherit; font-size:1.08rem; padding:12px 14px; border:2px solid var(--gold-line); border-radius:10px; background:#fff; color:var(--ink); }
+    .search-box input:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(156,122,60,0.18); }
+    .search-box button { font:inherit; font-weight:700; font-size:1.02rem; padding:12px 20px; border:0; border-radius:10px; background:var(--gold); color:#fff; cursor:pointer; }
+    .search-box button:hover { background:#86672f; }
+    .hint { color:var(--ink-soft); font-size:0.95rem; margin:0 0 18px; }
+    .status { color:var(--ink-soft); margin:10px 0 6px; font-size:0.98rem; }
+    .result { border:1px solid var(--gold-line); border-radius:10px; padding:14px 16px; margin:12px 0; background:#fff; }
+    .result.best { border-width:2px; border-color:var(--gold); }
+    .result h3 { margin:0 0 2px; font-size:1.25rem; }
+    .result h3 a { color:var(--ink); text-decoration:none; }
+    .result h3 a:hover { text-decoration:underline; }
+    .result .rsub { color:var(--ink-soft); font-style:italic; margin:0 0 8px; font-size:0.98rem; }
+    .result .answers { margin:0 0 8px; }
+    .result .why { margin:0 0 10px; font-size:0.94rem; color:var(--ink-soft); }
+    .btns { display:flex; gap:8px; flex-wrap:wrap; }
+    .btns a { font-weight:600; font-size:0.95rem; text-decoration:none; padding:7px 14px; border-radius:8px; border:1px solid var(--gold); }
+    .btns a.read { background:var(--gold); color:#fff; }
+    .btns a.pdf { color:var(--gold); background:#fff; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 20px; }
+    .chip { font:inherit; font-size:0.95rem; padding:7px 12px; border-radius:999px; border:1px solid var(--gold-line); background:var(--parchment-deep); color:var(--ink); cursor:pointer; text-align:left; }
+    .chip:hover { border-color:var(--gold); background:#fff; }
+    details { border-top:1px solid var(--gold-line); padding:8px 0; }
+    details summary { cursor:pointer; font-family:'Spectral', serif; font-size:1.2rem; padding:4px 0; }
+    details ul { margin:8px 0 6px; padding-left:20px; }
+    details li { margin:6px 0; }
+    details li a { color:var(--ink); font-weight:600; }
+    details li span { color:var(--ink-soft); }
+    .noresult { background:var(--parchment-deep); border-left:4px solid var(--gold); border-radius:6px; padding:12px 14px; }
+    .ask-box { border:2px solid #2f6b4f; border-radius:10px; padding:14px 16px; margin:16px 0; background:#f3f8f4; }
+    .ask-box h3 { margin:0 0 4px; font-size:1.2rem; }
+    .ask-box p { margin:0 0 8px; font-size:0.98rem; }
+    .ask-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+    .ask-row select { font:inherit; padding:9px 10px; border:1px solid var(--gold-line); border-radius:8px; background:#fff; color:var(--ink); font-weight:600; }
+    .ask-btn { font:inherit; font-weight:700; padding:10px 16px; border:0; border-radius:8px; background:#2f6b4f; color:#fff; cursor:pointer; }
+    .ask-btn:hover { background:#255a41; }
+    .linkbtn { font:inherit; font-size:0.93rem; background:none; border:0; padding:0; color:var(--gold); text-decoration:underline; cursor:pointer; }
+    .ask-status { white-space:pre-wrap; font-size:0.95rem; color:var(--ink-soft); margin-top:6px; }
+    .note { color:var(--ink-soft); font-size:0.95rem; margin:4px 0 10px; }
+    mark { background:rgba(201,169,97,0.35); color:inherit; padding:0 2px; border-radius:3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article>
+      <a class="home-link" href="index.html">← ScripturesCJC.com home</a>
+      <h1>Find Your Answer</h1>
+      <p class="subtitle"><em>Type your Bible question, and see which study answers it.</em></p>
+
+      <form class="search-box" id="findForm" role="search" autocomplete="off">
+        <label for="q" style="position:absolute;left:-9999px;">Your question</label>
+        <input id="q" name="q" type="search" placeholder="e.g. Is the rapture before the tribulation?" />
+        <button type="submit">Find</button>
+      </form>
+      <p class="hint">Ask in your own words, or type a Bible passage such as “Revelation 11” or “Daniel 9:27.”</p>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="results"></div>
+      <div class="ask-box" id="askBox" hidden>
+        <h3>Ask an SI assistant</h3>
+        <p>An SI assistant reads your whole question for its meaning, answers from this research with Scripture, and names the study to read. This copies the research kit with your question and opens the assistant; paste it into the chat and send.</p>
+        <p class="note">Kit for this question: <strong id="kitName"></strong>. <button type="button" class="linkbtn" id="kitSwap"></button></p>
+        <div class="ask-row">
+          <label for="askPlatform">Assistant:</label>
+          <select id="askPlatform"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="perplexity">Perplexity</option></select>
+          <button type="button" class="ask-btn" id="askBtn">Copy Kit + My Question &amp; Open SI</button>
+        </div>
+        <div class="ask-status" id="askStatus" role="status" aria-live="polite"></div>
+      </div>
+      <div id="related"></div>
+
+      <h2>Questions people often ask</h2>
+      <div class="chips" id="chips"></div>
+
+      <h2>Browse every study by topic</h2>
+      <div id="browse"></div>
+
+      <h2>Still have a question?</h2>
+      <p>You can also ask an SI assistant that answers from this research. On the <a href="index.html">homepage</a>, choose an assistant under “Scriptures Timeline” for the calendar and Daniel’s prophecies, or under “The Revelation of Jesus Christ” for Revelation and the end times.</p>
+    </article>
+  </div>
+
+  <script src="assets/find-index.js"></script>
+  <script>
+  (function () {
+    var PAPERS = window.CJC_PAPERS || [];
+    var PREVIEW = 'https://greysmokez.github.io/Continuous-Jubilee-Calendar/document-preview.html?file=protected-assets/';
+
+    var POPULAR = [
+      'Is the rapture before or after the tribulation?',
+      'What happens when we die?',
+      'What year was Jesus crucified?',
+      'What are Daniel’s seventy weeks?',
+      'Who are the four horsemen?',
+      'Is the 70th week of Daniel future?',
+      'Is hell eternal torment?',
+      'What about people who never heard of Jesus?',
+      'Who are the 144,000?',
+      'Was it all fulfilled in AD 70?',
+      'Who were the Nephilim?',
+      'If God knows the future, do we have free will?',
+      'Who is the little horn of Daniel 7?',
+      'What are the seven trumpets?',
+      'What is the Continuous Jubilee Calendar?'
+    ];
+
+    var TOPIC_ORDER = ['Start Here', 'The Cross', "Daniel's Seventy Weeks", "Daniel's Prophecies", 'Revelation', 'The Rapture and the Gathering', 'End Times Overview', 'Death, Judgment and Eternity', 'Bible Studies', 'The Calendar Itself'];
+
+    var STOP = ('a an the and or but of to in on at by for with from into onto about as is are was were be been being am do does did done have has had having ' +
+      'i me my we us our you your he him his she her it its they them their this that these those there here what which who whom whose when where why how ' +
+      'can could would should will shall may might must not no yes if then than so too very just also any all some each every more most such ' +
+      'tell explain mean means meaning scripture scriptures verse verses say says said teach teaches teaching really ' +
+      'please help know understand want question questions study paper papers about wrong right ever still get go goes going god lord').split(' ');
+    var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
+
+    // Everyday words mapped to the words the studies use.
+    var SYN = {
+      rapture: ['gathering', 'caught', 'harpazo', 'gather'], raptured: ['rapture', 'gathering', 'caught'],
+      pretrib: ['pre-tribulation', 'pretribulation'], posttrib: ['post-tribulation', 'gathering'],
+      hell: ['lake', 'fire', 'second', 'torment'], heaven: ['heaven'],
+      die: ['death', 'dead', 'sleep'], died: ['death', 'dead'], dying: ['death', 'dead'], dead: ['death', 'die'], death: ['dead', 'die'],
+      afterlife: ['death', 'dead', 'resurrection'], soul: ['soul', 'immortal'], ghost: ['dead', 'endor'], ghosts: ['dead', 'endor'],
+      antichrist: ['beast', 'little', 'horn', 'sin', 'fierce'], '666': ['mark', 'beast'], mark: ['mark', 'beast'],
+      millennium: ['thousand', 'years'], millenium: ['thousand', 'years'],
+      nephilim: ['giants', 'sons'], giant: ['giants', 'nephilim'], giants: ['nephilim'],
+      crucified: ['crucifixion', 'cross'], crucify: ['crucifixion', 'cross'], cross: ['crucifixion'],
+      easter: ['resurrection', 'passover'], risen: ['resurrection'], rose: ['resurrection'],
+      jubilee: ['jubilee', 'cjc'], cjc: ['continuous', 'jubilee', 'calendar'],
+      apocalypse: ['revelation', 'horsemen'], horseman: ['horsemen'], horses: ['horsemen', 'horse'],
+      bowl: ['bowls', 'vials', 'plagues'], bowls: ['vials', 'plagues', 'wrath'], vials: ['bowls'], plague: ['plagues', 'bowls'],
+      trumpet: ['trumpets'], trump: ['trumpet', 'last'],
+      pope: ['papacy', 'little', 'horn'], catholic: ['papacy', 'little', 'horn', 'church'], vatican: ['papacy'],
+      preterist: ['preterism', 'ad', '70'], preterism: ['preterist'],
+      predestination: ['foreknowledge', 'free', 'will'], calvinism: ['predestination', 'foreknowledge'], foreknowledge: ['predestination', 'free'],
+      fair: ['fair', 'justice', 'judge'], unfair: ['fair', 'justice'],
+      israel: ['israel', 'olive'], jews: ['israel'], jewish: ['israel'], church: ['church', 'people'],
+      '144000': ['144,000', 'sealing', 'firstfruits'], sealed: ['seal', 'sealing'],
+      tribulation: ['tribulation'], seven: ['seven'], year: ['year'],
+      messiah: ['messiah', 'christ', 'jesus'], christ: ['jesus', 'messiah'], jesus: ['christ', 'messiah'],
+      prove: ['evidence', 'proof'], proof: ['evidence', 'prove'], evidence: ['proof'], exist: ['evidence', 'providence'],
+      'end': ['end', 'last'], world: ['world'], oneworld: ['one', 'world', 'government'],
+      enoch: ['enoch'], angels: ['angels', 'sons'], fallen: ['fallen', 'angels'],
+      salvation: ['saved', 'salvation'], saved: ['salvation', 'saved'], lose: ['blotted', 'lose'],
+      wrath: ['wrath', 'bowls', 'plagues'], armageddon: ['megiddo', 'armageddon'],
+      sabbath: ['sabbatical', 'sabbath'], calendar: ['calendar', 'jubilee'], math: ['formula', 'math', 'calculate'],
+      generation: ['generation', 'this'], fig: ['fig', 'tree'],
+      start: ['begin', 'begins'], starts: ['begin'], begin: ['start'], true: ['evidence', 'true'], bible: ['bible', 'evidence'],
+      passed: ['death', 'dead'], passing: ['death'], funeral: ['death', 'dead'], grief: ['death', 'dead'], grieving: ['death'],
+      return: ['coming', 'second'], returns: ['coming', 'return'], returning: ['return', 'coming'], coming: ['return'], comes: ['coming'],
+      born: ['birth'], birth: ['born'], christmas: ['birth', 'born'],
+      whore: ['harlot', 'babylon'], harlot: ['whore', 'babylon'], prostitute: ['whore', 'harlot', 'babylon'], riding: ['woman', 'beast'],
+      satan: ['lucifer', 'devil'], devil: ['satan', 'lucifer'], lucifer: ['satan'],
+      suffer: ['suffering'], suffering: ['suffer', 'trials'], evil: ['suffering', 'wicked'],
+      wrote: ['written', 'date'], written: ['date'], author: ['written'],
+      desolation: ['desolate', 'abomination'], desolate: ['desolation', 'abomination']
+    };
+
+    // Bible book names and short forms.
+    var BOOKS = {
+      'genesis': 'Genesis', 'gen': 'Genesis', 'gn': 'Genesis', 'exodus': 'Exodus', 'exo': 'Exodus', 'ex': 'Exodus', 'leviticus': 'Leviticus', 'lev': 'Leviticus',
+      'numbers': 'Numbers', 'num': 'Numbers', 'deuteronomy': 'Deuteronomy', 'deut': 'Deuteronomy', 'dt': 'Deuteronomy', 'joshua': 'Joshua', 'josh': 'Joshua',
+      'samuel': 'Samuel', 'sam': 'Samuel', 'kings': 'Kings', 'kgs': 'Kings', 'chronicles': 'Chronicles', 'chron': 'Chronicles', 'chr': 'Chronicles',
+      'ezra': 'Ezra', 'nehemiah': 'Nehemiah', 'neh': 'Nehemiah', 'job': 'Job', 'psalm': 'Psalm', 'psalms': 'Psalm', 'ps': 'Psalm', 'psa': 'Psalm',
+      'ecclesiastes': 'Ecclesiastes', 'eccl': 'Ecclesiastes', 'ecc': 'Ecclesiastes', 'isaiah': 'Isaiah', 'isa': 'Isaiah', 'is': 'Isaiah',
+      'jeremiah': 'Jeremiah', 'jer': 'Jeremiah', 'ezekiel': 'Ezekiel', 'ezek': 'Ezekiel', 'eze': 'Ezekiel', 'daniel': 'Daniel', 'dan': 'Daniel', 'dn': 'Daniel',
+      'hosea': 'Hosea', 'hos': 'Hosea', 'joel': 'Joel', 'zechariah': 'Zechariah', 'zech': 'Zechariah', 'zec': 'Zechariah', 'malachi': 'Malachi', 'mal': 'Malachi',
+      'matthew': 'Matthew', 'matt': 'Matthew', 'mt': 'Matthew', 'mat': 'Matthew', 'mark': 'Mark', 'mk': 'Mark', 'luke': 'Luke', 'lk': 'Luke', 'john': 'John', 'jn': 'John', 'jhn': 'John',
+      'acts': 'Acts', 'romans': 'Romans', 'rom': 'Romans', 'corinthians': 'Corinthians', 'cor': 'Corinthians', 'galatians': 'Galatians', 'gal': 'Galatians',
+      'ephesians': 'Ephesians', 'eph': 'Ephesians', 'thessalonians': 'Thessalonians', 'thess': 'Thessalonians', 'thes': 'Thessalonians', 'th': 'Thessalonians',
+      'hebrews': 'Hebrews', 'heb': 'Hebrews', 'james': 'James', 'jas': 'James', 'peter': 'Peter', 'pet': 'Peter', 'pt': 'Peter', 'jude': 'Jude',
+      'revelation': 'Revelation', 'revelations': 'Revelation', 'rev': 'Revelation', 're': 'Revelation', 'rv': 'Revelation'
+    };
+
+    function norm(s) {
+      return (s || '').toLowerCase()
+        .replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"')
+        .replace(/ē/g, 'e').replace(/ō/g, 'o')
+        .replace(/(\d),(\d{3})/g, '$1$2')
+        .replace(/pre-trib(ulation)?/g, 'pretrib').replace(/post-trib(ulation)?/g, 'posttrib')
+        .replace(/one-world|one world/g, 'oneworld');
+    }
+    function stem(w) {
+      if (/^\d/.test(w) || w.length <= 3) return w;
+      if (w.length > 5 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+      if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+      if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+      if (w.length > 4 && /es$/.test(w) && !/(ses|ies)$/.test(w)) return w.slice(0, -1);
+      if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+      return w;
+    }
+    function words(s) {
+      return norm(s).replace(/[^a-z0-9' ]+/g, ' ').replace(/'s\b/g, '').replace(/'/g, '').split(/\s+/).filter(Boolean);
+    }
+    function terms(s) {
+      return words(s).filter(function (w) { return !STOPSET[w]; }).map(stem);
+    }
+    function refsIn(s) {
+      // Finds "Book 9", "1 Thess 4", "Dan 9:27", "Revelation 11:1-2".
+      var out = [], t = norm(s).replace(/[.]/g, ' ');
+      var re = /\b([1-3])?\s*([a-z]+)\s+(\d{1,3})(?::(\d+)(?:-(\d+))?)?/g, m;
+      while ((m = re.exec(t))) {
+        var b = BOOKS[m[2]];
+        if (!b) continue;
+        if (b === 'Mark' && !/^\s*mark\s+\d/.test(t.slice(m.index))) continue;
+        out.push({ book: (m[1] ? m[1] + ' ' : '') + b, chapter: m[3], v1: m[4] ? +m[4] : 0, v2: m[5] ? +m[5] : (m[4] ? +m[4] : 0) });
+      }
+      return out;
+    }
+
+    // Build the search fields for each paper once.
+    var N = PAPERS.length, DF = {};
+    PAPERS.forEach(function (p) {
+      p._q = {}; p._k = {}; p._t = {}; p._a = {};
+      (p.questions || []).forEach(function (x) { terms(x).forEach(function (w) { p._q[w] = 1; }); });
+      (p.keywords || []).forEach(function (x) { terms(x).forEach(function (w) { p._k[w] = 1; }); });
+      terms(p.title + ' ' + (p.sub || '')).forEach(function (w) { p._t[w] = 1; });
+      terms(p.answers).forEach(function (w) { p._a[w] = 1; });
+      p._kphr = (p.keywords || []).map(function (k) { return words(k).join(' '); }).filter(function (k) { return k.indexOf(' ') > 0 || /\d/.test(k); });
+      p._refs = (p.refs || []).map(function (r) { var m = r.match(/^(.*\D)\s+(\d+)(?::(\d+))?$/); return m ? { book: m[1], chapter: m[2], verse: m[3] ? +m[3] : 0 } : null; }).filter(Boolean);
+      var all = {};
+      [p._q, p._k, p._t, p._a].forEach(function (o) { for (var w in o) all[w] = 1; });
+      for (var w in all) DF[w] = (DF[w] || 0) + 1;
+    });
+    function idf(w) { return Math.log(1 + N / (DF[w] || N)); }
+    // Words that appear in nearly every study count for very little on their own.
+    var WEAK = {}; ('jesus christ god lord bible christian christians church people man men happen happens really day days time thing things').split(' ').forEach(function (w) { WEAK[stem(w)] = 1; });
+
+    function stripRefs(s) {
+      return norm(s).replace(/[.]/g, ' ').replace(/\b([1-3])?\s*([a-z]+)\s+(\d{1,3})(?::\d+(?:-\d+)?)?/g, function (m0, n, b) { return BOOKS[b] ? ' ' + b + ' ' : m0; });
+    }
+    function score(query) {
+      var plain = stripRefs(query);
+      var q = terms(plain), qwords = ' ' + words(plain).join(' ') + ' ';
+      var expanded = {};
+      q.forEach(function (w) {
+        expanded[w] = Math.max(expanded[w] || 0, 1);
+        var raw = w, syn = SYN[raw] || SYN[raw + 's'];
+        if (syn) syn.forEach(function (s) { terms(s).forEach(function (x) { if (!expanded[x]) expanded[x] = 0.6; }); });
+      });
+      var qrefs = refsIn(query);
+      return PAPERS.map(function (p) {
+        var s = 0, hits = [];
+        for (var w in expanded) {
+          var wt = expanded[w] * idf(w) * (WEAK[w] ? 0.25 : 1), f = 0;
+          if (p._q[w]) f = 3; else if (p._k[w]) f = 2.5; else if (p._t[w]) f = 2; else if (p._a[w]) f = 1;
+          if (f) { s += f * wt; if (expanded[w] === 1 && !WEAK[w] && f >= 2) hits.push(w); }
+        }
+        p._kphr.forEach(function (k) { if (qwords.indexOf(' ' + k + ' ') >= 0) s += 4; });
+        qrefs.forEach(function (r) {
+          var best = 0;
+          p._refs.forEach(function (pr) {
+            var sameBook = pr.book.toLowerCase().replace(/^\d\s*/, '') === r.book.toLowerCase().replace(/^\d\s*/, '');
+            var v = 0;
+            if (sameBook && pr.chapter === r.chapter) {
+              v = 12;
+              if (pr.verse && r.v1 && pr.verse >= r.v1 && pr.verse <= r.v2) v = 20;
+            } else if (sameBook) v = 1.5;
+            if (v > best) best = v;
+          });
+          s += best;
+        });
+        // A question typed almost exactly as one of the paper's own questions is a clear match.
+        var qcore = q.filter(function (w) { return !WEAK[w]; });
+        if (qcore.length) {
+          for (var qi = 0; qi < (p.questions || []).length; qi++) {
+            var qt = terms(p.questions[qi]).filter(function (w) { return !WEAK[w]; });
+            if (qcore.every(function (w) { return qt.indexOf(w) >= 0; }) && qt.length <= qcore.length + 1) { s += 8; hits.push(qcore[0]); break; }
+          }
+        }
+        // Best matching question, to show why this paper came up.
+        var best = null, bestN = 0;
+        (p.questions || []).forEach(function (x) {
+          var n = 0; terms(x).forEach(function (w) { if (expanded[w]) n += expanded[w] * idf(w); });
+          if (n > bestN) { bestN = n; best = x; }
+        });
+        return { p: p, s: s, why: bestN > 0.8 ? best : null, hits: hits, refHit: qrefs.length > 0 && s >= 12 };
+      }).sort(function (a, b) { return b.s - a.s; });
+    }
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pdfLink(p) { return PREVIEW + encodeURIComponent(p.file).replace(/%2F/g, '/') + '.pdf'; }
+
+    function card(r, isBest) {
+      var p = r.p;
+      return '<div class="result' + (isBest ? ' best' : '') + '">' +
+        '<h3><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' +
+        (p.sub ? '<p class="rsub">' + esc(p.sub) + '</p>' : '') +
+        '<p class="answers">' + esc(p.answers) + '</p>' +
+        (r.why ? '<p class="why">Answers questions like: <strong>' + esc(r.why) + '</strong></p>' : '') +
+        '<div class="btns"><a class="read" href="' + esc(p.url) + '">Read Online</a><a class="pdf" href="' + esc(pdfLink(p)) + '" target="_blank" rel="noopener">PDF</a></div>' +
+        '</div>';
+    }
+
+    var resultsEl = document.getElementById('results'), statusEl = document.getElementById('status'), input = document.getElementById('q');
+    var relatedEl = document.getElementById('related'), askBox = document.getElementById('askBox');
+
+    // ---- Which research kit fits the question ----
+    var KITS = {
+      cjc: { name: 'Scriptures Timeline (the CJC Research Kit)', short: 'Scriptures Timeline', file: 'kit.txt', web: 'https://scripturescjc.com/kit.txt' },
+      trib: { name: 'The Revelation of Jesus Christ (the Tribulation Kit)', short: 'The Revelation of Jesus Christ', file: 'tribulation-kit.txt', web: 'https://scripturescjc.com/tribulation-kit.txt' }
+    };
+    // Calendar, timeline, dates and math go to the Scriptures Timeline kit; symbols, apocalyptic prophecy and Revelation's events to the other kit.
+    var TOPIC_KIT = { 'Start Here': 'cjc', 'The Cross': 'cjc', "Daniel's Seventy Weeks": 'cjc', 'The Calendar Itself': 'cjc',
+      "Daniel's Prophecies": 'trib', 'Revelation': 'trib', 'The Rapture and the Gathering': 'trib', 'End Times Overview': 'trib',
+      'Death, Judgment and Eternity': 'trib', 'Bible Studies': 'trib' };
+    var CUE_CJC = /\b(year|years|date|dates|dated|when (was|did)|calendar|jubilee|jubilees|sabbatical|math|calculat\w*|formula|chronolog\w*|timeline|\d{2,4}\s?(bc|ad|bce|ce)|(bc|ad)\s?\d{1,4}|457|483|490|crucif\w*|passover|born|birth|decree|seventy weeks|70 weeks|70th week|seventieth week|weekday|day of the week|age of jesus|how old|how long|how many years)\b/g;
+    var CUE_TRIB = /\b(beast|beasts|horn|horns|seal|seals|trumpet|trumpets|bowl|bowls|vials?|plagues?|mark|666|antichrist|rapture|raptured|tribulation|millennium|thousand years|revelation|apocalyp\w*|babylon|whore|harlot|dragon|144|witness|witnesses|armageddon|gog|magog|second death|lake of fire|hell|judgment|book of life|end times|last days|return|second coming|symbol\w*|horsem[ae]n|locusts?|false prophet|lucifer|satan|heaven|resurrection|nephilim|giants)\b/g;
+    function chooseKit(query, ranked) {
+      var q = norm(query), c = (q.match(CUE_CJC) || []).length * 2, t = (q.match(CUE_TRIB) || []).length * 2;
+      [3, 2, 1].forEach(function (w, i) {
+        var r = ranked[i]; if (!r || r.s < 5) return;
+        if (TOPIC_KIT[r.p.topic] === 'cjc') c += w; else t += w;
+      });
+      if (c === t && ranked[0] && ranked[0].s >= 5) return TOPIC_KIT[ranked[0].p.topic] === 'cjc' ? 'cjc' : 'trib';
+      return c > t ? 'cjc' : 'trib';
+    }
+
+    var currentQuery = '', currentKit = 'trib';
+    function showKit() {
+      document.getElementById('kitName').textContent = KITS[currentKit].name;
+      var other = currentKit === 'cjc' ? 'trib' : 'cjc';
+      document.getElementById('kitSwap').textContent = 'Use ' + KITS[other].short + ' instead';
+    }
+    document.getElementById('kitSwap').addEventListener('click', function () {
+      currentKit = currentKit === 'cjc' ? 'trib' : 'cjc'; showKit(); loadKit(currentKit).catch(function () {});
+      document.getElementById('askStatus').textContent = '';
+    });
+
+    function run(query, push) {
+      query = (query || '').trim();
+      currentQuery = query;
+      if (!query) { resultsEl.innerHTML = ''; relatedEl.innerHTML = ''; statusEl.textContent = ''; askBox.hidden = true; return; }
+      var ranked = score(query), top = ranked[0] ? ranked[0].s : 0;
+      var shown = ranked.filter(function (r, i) { return r.s >= 2.5 && (i === 0 || r.s >= top * 0.4); }).slice(0, 5);
+      // How sure are we? A clear match needs a good score and at least one real topic word in the top study's questions, keywords or title.
+      var level = 'none';
+      if (shown.length) {
+        var real = shown[0].hits.length > 0 || shown[0].refHit;
+        if (top >= 14 && real) level = 'strong';
+        else if (top >= 8 && real) level = 'medium';
+        else if (top >= 5) level = 'weak';
+      }
+      currentKit = chooseKit(query, ranked); showKit();
+      document.getElementById('askStatus').textContent = '';
+      askBox.hidden = false;
+      relatedEl.innerHTML = '';
+      if (level === 'strong') {
+        statusEl.textContent = shown.length === 1 ? 'The study that answers your question:' : 'The studies that answer your question, best match first:';
+        resultsEl.innerHTML = shown.map(function (r, i) { return card(r, i === 0); }).join('');
+        askBox.querySelector('h3').textContent = 'Want an answer to your exact question? Ask an SI assistant';
+        resultsEl.parentNode.insertBefore(askBox, relatedEl);
+      } else if (level === 'medium') {
+        statusEl.textContent = 'These studies are the closest matches. They may not answer your exact question, so an SI assistant is offered below too.';
+        resultsEl.innerHTML = shown.slice(0, 3).map(function (r, i) { return card(r, i === 0); }).join('');
+        askBox.querySelector('h3').textContent = 'Ask an SI assistant about your exact question';
+        resultsEl.parentNode.insertBefore(askBox, relatedEl);
+      } else {
+        statusEl.textContent = '';
+        resultsEl.innerHTML = '<div class="noresult"><p><strong>No study answers this question directly yet.</strong> An SI assistant can still answer it from this research: use the box below. You can also try different words, a Bible passage like “Daniel 9” or “Revelation 13,” or browse every study by topic further down.</p></div>';
+        askBox.querySelector('h3').textContent = 'Ask an SI assistant';
+        resultsEl.parentNode.insertBefore(askBox, relatedEl);
+        var rel = shown.filter(function (r) { return r.s >= 5; }).slice(0, 2);
+        if (rel.length) relatedEl.innerHTML = '<p class="status">Studies that touch on some of the same words:</p>' + rel.map(function (r) { return card(r, false); }).join('');
+      }
+      if (push && window.history && history.replaceState) {
+        try { history.replaceState(null, '', '?q=' + encodeURIComponent(query)); } catch (e) {}
+      }
+      return level;
+    }
+
+    // ---- Ask an SI assistant: copy the chosen kit with the visitor's question, then open the assistant ----
+    var kitText = {}, kitPromise = {};
+    function loadKit(k) {
+      if (kitText[k]) return Promise.resolve(kitText[k]);
+      if (!kitPromise[k]) {
+        kitPromise[k] = fetch(KITS[k].file, { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('load'); return r.text(); })
+          .then(function (t) { kitText[k] = t; return t; })
+          .catch(function (e) { kitPromise[k] = null; throw e; });
+      }
+      return kitPromise[k];
+    }
+    function makeAskPrompt(k, kit, q) {
+      if (k === 'cjc') {
+        return 'Use the full CJC Research Kit below as the authoritative source.\n' +
+          'Apply its formulas exactly, do not truncate or rewrite the kit before using it, and show calculation steps when answering.\n' +
+          'Read the whole kit, through the Research Library at the end. Each paper listed there has its own web address; if you can open web pages, read the matching paper before answering a question that goes deeper than the kit, and name the paper so the user can read it too.\n' +
+          'The latest copy of this kit is always at ' + KITS.cjc.web + '.\n' +
+          'After reading it, answer my question below.\n\nMY QUESTION: ' + q + '\n\n' +
+          '--- BEGIN FULL CJC KIT ---\n' + kit + '\n--- END FULL CJC KIT ---\n\n' +
+          'Now answer my question, using the kit: ' + q;
+      }
+      return 'Mode: full study.\n' +
+        'Below is "The Great Tribulation, The Second Coming, and The Rapture," an SI research kit (beta). Follow its "How to use this kit" instructions, but skip its opening message: answer my question instead. The latest copy is always at ' + KITS.trib.web + '.\n\n' +
+        'MY QUESTION: ' + q + '\n\n' + kit + '\n\n==========\n\nNow answer my question, following the kit: ' + q;
+    }
+    function shortAsk(k, q) {
+      return 'Read the entire research kit at ' + KITS[k].web + ' and follow its instructions, then answer my question from it: ' + q;
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select(); var ok = document.execCommand('copy'); ta.remove(); return !!ok;
+      } catch (e) { return false; }
+    }
+    function copyAsk(k, q) {
+      // Copy in the same tap that opens the assistant, so phones allow both. If the kit is still loading, hand the browser a promise.
+      if (kitText[k]) return copyText(makeAskPrompt(k, kitText[k], q)).then(function (ok) { return { ok: ok, full: true }; });
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          var blob = loadKit(k).then(function (t) { return new Blob([makeAskPrompt(k, t, q)], { type: 'text/plain' }); });
+          return navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]).then(function () { return { ok: true, full: true }; }, function () {
+            return copyText(shortAsk(k, q)).then(function (ok) { return { ok: ok, full: false }; });
+          });
+        } catch (e) { /* fall through */ }
+      }
+      return copyText(shortAsk(k, q)).then(function (ok) { return { ok: ok, full: false }; });
+    }
+    var URLS = { claude: 'https://claude.ai/new', chatgpt: 'https://chat.openai.com/', perplexity: 'https://www.perplexity.ai/' };
+    var NAMES = { claude: 'Claude', chatgpt: 'ChatGPT', perplexity: 'Perplexity' };
+    var askBtn = document.getElementById('askBtn'), askStatus = document.getElementById('askStatus'), askPlatform = document.getElementById('askPlatform');
+    ['pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(function (type) {
+      askBtn.addEventListener(type, function () { loadKit(currentKit).catch(function () {}); }, { passive: true });
+    });
+    askPlatform.addEventListener('change', function () { loadKit(currentKit).catch(function () {}); askStatus.textContent = ''; });
+    askBtn.addEventListener('click', function () {
+      var q = currentQuery || input.value.trim(), k = currentKit, who = askPlatform.value || 'claude', name = NAMES[who];
+      if (!q) { askStatus.textContent = 'Type your question in the box above first.'; return; }
+      if (who === 'chatgpt' && k === 'trib') {
+        // ChatGPT can't take the whole Tribulation Kit in one message; the homepage gives it in two parts.
+        copyText(q).then(function (ok) {
+          askStatus.textContent = 'ChatGPT needs this kit in two messages, which the homepage sets up for you.\n1. On the homepage, under “The Revelation of Jesus Christ,” choose ChatGPT and follow the two steps.\n2. When ChatGPT says the kit is ready, paste your question' + (ok ? ' (it has been copied for you).' : ': ' + q) + '\nOr choose Claude or Perplexity here to send the kit and your question in one step.';
+          var a = document.createElement('a'); a.href = 'index.html#revelation-of-jesus-christ'; a.textContent = 'Go to the homepage kit buttons →'; a.style.display = 'block'; a.style.marginTop = '6px'; a.style.fontWeight = '600';
+          askStatus.appendChild(a);
+        });
+        return;
+      }
+      var copying = copyAsk(k, q), win = null;
+      try { win = window.open(URLS[who], '_blank'); if (win) { try { win.opener = null; } catch (e) {} } } catch (e) {}
+      copying.then(function (r) {
+        if (!r.ok) { askStatus.textContent = 'Could not copy automatically. Open ' + name + ' and ask it: ' + shortAsk(k, q); return; }
+        askStatus.textContent = (r.full ? 'The research kit (' + KITS[k].short + ') and your question are copied.' : 'A request with the kit’s web address and your question is copied.') +
+          (win ? ' ' + name + ' is opening in a new tab: paste into the chat and send.' : ' Open ' + name + ', paste into the chat and send. (Your browser blocked the new tab.)');
+      });
+    });
+
+    document.getElementById('findForm').addEventListener('submit', function (e) { e.preventDefault(); run(input.value, true); });
+
+    var chips = document.getElementById('chips');
+    POPULAR.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = q;
+      b.addEventListener('click', function () { input.value = q; run(q, true); resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      chips.appendChild(b);
+    });
+
+    var byTopic = {};
+    PAPERS.forEach(function (p) { (byTopic[p.topic] = byTopic[p.topic] || []).push(p); });
+    var order = TOPIC_ORDER.concat(Object.keys(byTopic).filter(function (t) { return TOPIC_ORDER.indexOf(t) < 0; }));
+    document.getElementById('browse').innerHTML = order.filter(function (t) { return byTopic[t]; }).map(function (t) {
+      return '<details><summary>' + esc(t) + ' (' + byTopic[t].length + ')</summary><ul>' +
+        byTopic[t].map(function (p) { return '<li><a href="' + esc(p.url) + '">' + esc(p.title) + '</a> <span>— ' + esc(p.answers) + '</span></li>'; }).join('') +
+        '</ul></details>';
+    }).join('');
+
+    var start = '';
+    try { start = new URLSearchParams(window.location.search).get('q') || ''; } catch (e) {}
+    if (start) { input.value = start; run(start, false); }
+
+    window.CJC_FIND = { score: score, refsIn: refsIn, terms: terms, run: run, chooseKit: chooseKit };
+  })();
+  </script>
+  <script src="assets/legal.js" defer></script>
+</body>
+</html>
