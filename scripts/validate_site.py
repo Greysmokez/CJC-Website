@@ -44,6 +44,7 @@ HTML_FILES = [
     ROOT / "gathered-together-in-one.html",
     ROOT / "unto-caesar.html",
     ROOT / "the-2300-days.html",
+    ROOT / "find.html",
     ROOT / "terms-of-use" / "index.html",
 ]
 
@@ -79,6 +80,7 @@ ARTICLE_FILES = [
     ROOT / "gathered-together-in-one.html",
     ROOT / "unto-caesar.html",
     ROOT / "the-2300-days.html",
+    ROOT / "find.html",
 ]
 
 ASSET_PATTERN = re.compile(
