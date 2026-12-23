@@ -114,6 +114,7 @@
     var PREVIEW = 'https://greysmokez.github.io/Continuous-Jubilee-Calendar/document-preview.html?file=protected-assets/';
 
     var POPULAR = [
+      'Is Jesus God?',
       'Is the rapture before or after the tribulation?',
       'What happens when we die?',
       'What year was Jesus crucified?',
@@ -252,12 +253,15 @@
     // Words that appear in nearly every study count for very little on their own.
     var WEAK = {}; ('jesus christ god lord bible christian christians church people man men happen happens really day days time thing things').split(' ').forEach(function (w) { WEAK[stem(w)] = 1; });
 
+    var DEITY = /\b(is|was|be|being)\s+(jesus|christ|he)\s+((really|truly|actually|fully|also|both|equal|same|the|as|to|with|a|son|of|man|and)\s+)*god\b|\b(jesus|christ)\b.*\b(is|was|as|be|being|equal to|equal with)\s+((really|truly|actually|fully|also|the|son|of)\s+)*god\b/;
     function stripRefs(s) {
       return norm(s).replace(/[.]/g, ' ').replace(/\b([1-3])?\s*([a-z]+)\s+(\d{1,3})(?::\d+(?:-\d+)?)?/g, function (m0, n, b) { return BOOKS[b] ? ' ' + b + ' ' : m0; });
     }
     function score(query) {
       var plain = stripRefs(query);
       var q = terms(plain), qwords = ' ' + words(plain).join(' ') + ' ';
+      // "Is Jesus God?" is made only of words that are ignored or count for little, so name its subject for the search.
+      if (DEITY.test(norm(query))) q.push('deity');
       var expanded = {};
       q.forEach(function (w) {
         expanded[w] = Math.max(expanded[w] || 0, 1);

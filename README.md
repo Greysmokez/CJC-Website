@@ -49,6 +49,8 @@ The **Continuous Jubilee Calendar (CJC)** is a free, open research project that 
 
 ## Bible studies
 
+**[Is Jesus God?](https://scripturescjc.com/is-jesus-god.html)**: what the LORD said about Himself, and what Scripture says about Jesus. What Jesus claimed, what only God can know and do, what the prophets promised, what the Father and the apostles say, and honest answers to the verses that seem to point the other way.
+
 **[Sons of God and Men of Renown](https://scripturescjc.com/sons-of-god.html)**: what Genesis 6 teaches about the sons of God, the daughters of men, and the giants. Every use of "sons of God" in Scripture, the Hebrew words for giants and mighty men, and why Scripture leaves no room for angels fathering children.
 
 **[Without Excuse](https://scripturescjc.com/without-excuse.html)**: how God judges every person fairly, even those who never heard. Creation, conscience, and Christ the true Light; the two witnesses, the Holy Spirit and the Word, with God's law of love written on every heart; and judgment by the light each person was given.
