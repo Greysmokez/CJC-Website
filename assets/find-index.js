@@ -265,9 +265,9 @@ window.CJC_PAPERS = [
   sub: "What the LORD Said About Himself, and What Scripture Says About Jesus",
   topic: "Bible Studies",
   answers: "Is Jesus God, or only a man, a prophet or an angel? What God says belongs to Him alone, side by side with what Scripture says about Jesus, with honest answers to the hard verses and a short look at the Trinity.",
-  questions: ["Is Jesus God?", "Did Jesus claim to be God?", "Is Jesus really the Son of God?", "Was Jesus just a man or a prophet?", "Is Jesus an angel or a created being?", "Is the Trinity in the Bible?", "Why did Jesus say my Father is greater than I?", "Who is the angel of the LORD?", "Is Jesus equal with the Father?", "What is the deity of Christ?"],
-  keywords: ["deity of Christ", "divinity", "divine", "Trinity", "Godhead", "Son of God", "I am", "first and the last", "Alpha and Omega", "begotten", "worship Jesus", "Muslim", "Islam", "Jehovah's Witnesses", "Emmanuel", "God with us", "incarnation", "angel of the LORD", "oneness"],
-  refs: ["John 1", "John 8", "John 10", "John 20", "Isaiah 9", "Isaiah 44", "Hebrews 1", "Philippians 2", "Colossians 2", "Psalm 2", "John 1:1", "John 8:58", "John 10:30", "John 14:28", "John 17:3", "John 20:28", "Isaiah 9:6", "Philippians 2:6", "Psalm 2:7", "Mark 13:32"]
+  questions: ["Is Jesus God?", "Did Jesus claim to be God?", "Is Jesus really the Son of God?", "Was Jesus just a man or a prophet?", "Is Jesus an angel or a created being?", "Is the Trinity in the Bible?", "Why did Jesus say my Father is greater than I?", "Who is the angel of the LORD?", "Is Jesus equal with the Father?", "What is the deity of Christ?", "Why did Jesus say my God and your God?", "Why didn't Jesus just say I am God?", "What does firstborn of every creature mean?", "Does God is not a man mean Jesus isn't God?", "Was Jesus fully human?"],
+  keywords: ["deity of Christ", "divinity", "divine", "Trinity", "Godhead", "Son of God", "I am", "first and the last", "Alpha and Omega", "begotten", "worship Jesus", "Muslim", "Islam", "Jehovah's Witnesses", "Emmanuel", "God with us", "incarnation", "angel of the LORD", "oneness", "firstborn", "fully human", "Thomas"],
+  refs: ["John 1", "John 8", "John 10", "John 20", "Isaiah 9", "Isaiah 44", "Hebrews 1", "Philippians 2", "Colossians 2", "Psalm 2", "John 1:1", "John 8:58", "John 10:30", "John 14:28", "John 17:3", "John 20:28", "Isaiah 9:6", "Philippians 2:6", "Psalm 2:7", "Mark 13:32", "John 20:17", "Colossians 1:15", "Numbers 23:19", "Zechariah 2:10", "1 Timothy 2:5"]
 },
 {
   url: "sons-of-god.html", file: "SonsOfGod",
