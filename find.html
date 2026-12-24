@@ -255,6 +255,8 @@
     var WEAK = {}; ('jesus christ god lord bible christian christians church people man men happen happens really day days time thing things').split(' ').forEach(function (w) { WEAK[stem(w)] = 1; });
 
     var DEITY = /\b(is|was|be|being)\s+(jesus|christ|he)\s+((really|truly|actually|fully|also|both|equal|same|the|as|to|with|a|son|of|man|and)\s+)*god\b|\b(jesus|christ)\b.*\b(is|was|as|be|being|equal to|equal with)\s+((really|truly|actually|fully|also|the|son|of)\s+)*god\b/;
+    // "Was Jesus a man?", "Did Jesus become human?", "God is not a man", "my God and your God".
+    var HUMANITY = /\b(is|was|be|being|became|become)\s+(jesus|christ|he|god)\s+((really|truly|actually|fully|also|both|just|only|merely|ever|god|or|and|a|an|the|real|mere|normal|ordinary|good|son|of)\s+)*(man|human|person|mortal)\b|\b(jesus|christ|god)\b.*\b(is|was|as|be|being|became|become|becoming)\s+((really|truly|actually|fully|also|both|just|only|merely|not|god|or|and|a|an|the|real|mere|normal|ordinary|good)\s+)*(man|human|person|mortal)\b|\bmy god and your god\b/;
     function stripRefs(s) {
       return norm(s).replace(/[.]/g, ' ').replace(/\b([1-3])?\s*([a-z]+)\s+(\d{1,3})(?::\d+(?:-\d+)?)?/g, function (m0, n, b) { return BOOKS[b] ? ' ' + b + ' ' : m0; });
     }
@@ -263,6 +265,13 @@
       var q = terms(plain), qwords = ' ' + words(plain).join(' ') + ' ';
       // "Is Jesus God?" is made only of words that are ignored or count for little, so name its subject for the search.
       if (DEITY.test(norm(query))) q.push('deity');
+      if (HUMANITY.test(norm(query).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' '))) q.push('incarnation', 'deity');
+      // "When did Jesus die?" and "When was Jesus born?" are both answered in the crucifixion study.
+      if (/\b(jesus|christ|messiah|he)\b/.test(norm(query)) && /\b(when|years?|dates?|days?|old|age)\b/.test(norm(query)) && /\b(die|died|death|killed|cross|born|birth)\b/.test(norm(query))) q.push('crucifixion', 'cross', 'age', 'pilate');
+      if (/^\s*(who|what)\s+(is|was)\s+(god|the lord|the lord god)\s*[?.!]*\s*$/.test(norm(query))) q.push('deity');
+      // "Who was Jesus Christ?", "Tell me about Jesus": only common words are left, so take it as asking who He is.
+      if (/\b(jesus|christ|messiah)\b/.test(norm(query)) && !refsIn(query).length && !/\b(when|where|days?|times?|happen\w*)\b/.test(norm(query)) &&
+          q.every(function (w) { return WEAK[w] || w === 'messiah' || w === 'tell' || w === 'know' || w === 'about'; })) q.push('deity');
       var expanded = {};
       q.forEach(function (w) {
         expanded[w] = Math.max(expanded[w] || 0, 1);

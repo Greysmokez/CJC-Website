@@ -117,7 +117,7 @@
     .publication-context p{ margin:6px 0; font-size:.9rem; line-height:1.45; color:var(--ink-soft); }
     footer{ text-align:center; font-size:.88rem; color:var(--ink-soft); margin-top:28px; }
     @media (max-width:560px){ .wrap{ padding:20px 16px 64px; } h1{ font-size:1.6rem; } }
-    .find-box{ background:#fff; border:2px solid var(--gold); border-radius:10px; padding:16px 18px; margin:18px auto 22px; max-width:720px; text-align:center; }
+    .find-box{ background:#fff; border:2px solid var(--gold); border-radius:10px; padding:16px 18px; margin:28px auto 28px; max-width:720px; text-align:center; }
     .find-box h2{ font-family:'Spectral', serif; font-weight:600; font-size:1.45rem; margin:0 0 4px; color:var(--ink); }
     .find-box p{ margin:0 0 10px; color:var(--ink-soft); font-size:.98rem; }
     .find-form{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
@@ -126,6 +126,8 @@
     .find-box .find-more{ display:inline-block; margin-top:8px; font-size:.95rem; color:var(--gold); font-weight:600; }
     .kit-title{ font-family:'Spectral', serif; font-weight:700; font-size:2rem; line-height:1.2; text-align:center; color:var(--ink); margin:34px 0 14px; padding-bottom:10px; border-bottom:2px solid var(--gold-line); letter-spacing:.01em; }
     @media (max-width:560px){ .kit-title{ font-size:1.6rem; margin-top:26px; } }
+    .kit-best{ text-align:center; text-wrap:balance; color:var(--ink); font-size:1.02rem; line-height:1.5; max-width:640px; margin:0 auto 16px; }
+    .kit-best em{ color:var(--ink-soft); }
   </style>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -137,18 +139,9 @@
     <h1 id="si-kit">Continuous Jubilee Calendar™ Reference Dataset for the Super Intelligence Era</h1>
     <p class="hero-meta"><strong>SI</strong> = Super Intelligence</p>
     <p class="hero-meta">Published by Chip Welsh — September 22, 2026</p>
-    <div class="find-box" id="find-your-answer">
-      <h2>Find Your Answer</h2>
-      <p>Have a Bible question? Type it in your own words, and see which study answers it.</p>
-      <form class="find-form" action="find.html" method="get" role="search">
-        <label for="findq" style="position:absolute;left:-9999px;">Your question</label>
-        <input id="findq" name="q" type="search" placeholder="e.g. When is the rapture?" />
-        <button type="submit">Find</button>
-      </form>
-      <a class="find-more" href="find.html">Or browse every study by topic →</a>
-    </div>
     <p class="hero-instructions">Use the buttons below to open an SI with the kit, or copy it yourself to paste into any SI assistant.</p>
     <h2 class="kit-title" id="scriptures-timeline">Scriptures Timeline</h2>
+    <p class="kit-best"><strong>Best for questions about dates, timelines and math:</strong> Scripture’s calendar, the Jubilee and sabbath years, Daniel’s seventy weeks, and the year of the cross.<br><em>“What year was Jesus crucified?”</em></p>
     <div class="kit-box">
       <div class="label">Run the CJC Kit</div>
       <div class="cta-row">
@@ -197,6 +190,7 @@
     </div>
 
     <h2 class="kit-title" id="revelation-of-jesus-christ">The Revelation of Jesus Christ</h2>
+    <p class="kit-best"><strong>Best for questions about prophecy and symbols:</strong> the book of Revelation, the great tribulation, the seals, trumpets and bowls, the beast and his mark, the rapture, and Jesus’ return.<br><em>“What is the mark of the beast?”</em></p>
     <div class="kit-box" id="tribulation-kit">
       <div class="label">Run the Tribulation Kit (Beta)</div>
       <p class="manual-note" style="margin:4px 0 10px;"><strong>The Great Tribulation, The Second Coming, and The Rapture.</strong> Ask any question about the end times. The SI answers from Scripture (KJV) and these papers. Works best on a computer with Claude (recommended), Perplexity, or ChatGPT. This kit is in beta; please test every answer against Scripture.</p>
@@ -238,6 +232,17 @@
         </div>
       </div>
       <div class="status" id="tribStatus" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="find-box" id="find-your-answer">
+      <h2>Find Your Answer</h2>
+      <p>Have a Bible question? Type it in your own words, and see which study answers it.</p>
+      <form class="find-form" action="find.html" method="get" role="search">
+        <label for="findq" style="position:absolute;left:-9999px;">Your question</label>
+        <input id="findq" name="q" type="search" placeholder="e.g. When is the rapture?" />
+        <button type="submit">Find</button>
+      </form>
+      <a class="find-more" href="find.html">Or browse every study by topic →</a>
     </div>
 
     <div class="documents-section" id="start-here">
