@@ -34,7 +34,7 @@ window.CJC_PAPERS = [
   title: "From Decree to Cross",
   sub: "Angel Gabriel's Message to Daniel",
   topic: "Daniel's Seventy Weeks",
-  answers: "Daniel's seventy weeks worked out step by step in three pages: why the weeks are years, where the count starts, and how it lands on the cross in the midst of the last week.",
+  answers: "Daniel's seventy weeks worked out step by step in a few pages: why the weeks are years, where the count starts, and how it lands on the cross in the midst of the last week.",
   questions: ["What are Daniel's seventy weeks?", "How do the 70 weeks point to Jesus?", "Why does a week mean seven years in Daniel 9?", "How do you calculate Daniel 9:25?", "What is the midst of the week?"],
   keywords: ["seventy weeks", "70 weeks", "490 years", "483 years", "Gabriel", "Daniel 9", "midst of the week", "decree", "457 BC", "calculation", "math"],
   refs: ["Daniel 9", "Ezra 7", "Daniel 9:25"]
@@ -45,9 +45,9 @@ window.CJC_PAPERS = [
   sub: "How Four Persian Decrees Point to the Messiah",
   topic: "Daniel's Seventy Weeks",
   answers: "Which decree starts Daniel's countdown? Cyrus, Darius, Artaxerxes with Ezra, and Artaxerxes with Nehemiah, tested one by one, and why Scripture treats them as one commandment completed in 457 BC.",
-  questions: ["Which decree starts the seventy weeks?", "Why 457 BC and not 444 BC?", "Is it the decree of Cyrus or Artaxerxes?", "When was the commandment to restore and build Jerusalem?", "What about Nehemiah's decree?"],
-  keywords: ["decree", "commandment", "Cyrus", "Darius", "Artaxerxes", "Ezra", "Nehemiah", "444 BC", "538 BC", "457 BC", "Persian", "rebuild Jerusalem", "wall", "temple rebuilt"],
-  refs: ["Daniel 9", "Ezra 1", "Ezra 6", "Ezra 7", "Nehemiah 2", "Daniel 9:25"]
+  questions: ["Which decree starts the seventy weeks?", "Why 457 BC and not 444 BC?", "Is it the decree of Cyrus or Artaxerxes?", "When was the commandment to restore and build Jerusalem?", "What about Nehemiah's decree?", "Was it 457 BC or 458 BC?", "What was the seventh year of Artaxerxes?"],
+  keywords: ["decree", "commandment", "Cyrus", "Darius", "Artaxerxes", "Ezra", "Nehemiah", "444 BC", "538 BC", "457 BC", "Persian", "rebuild Jerusalem", "wall", "temple rebuilt", "458 BC", "seventh year of Artaxerxes", "twentieth year", "regnal year", "fall count", "Chisleu", "Nisan"],
+  refs: ["Daniel 9", "Ezra 1", "Ezra 6", "Ezra 7", "Nehemiah 2", "Daniel 9:25", "Nehemiah 1", "Ezra 7:9", "Nehemiah 2:1"]
 },
 {
   url: "seventy-weeks.html", file: "SeventyWeeks",
@@ -55,19 +55,19 @@ window.CJC_PAPERS = [
   sub: "The Jubilee Continuum Behind Daniel 9",
   topic: "Daniel's Seventy Weeks",
   answers: "Is Daniel's seventieth week still future? Every measured period God gave Israel ran without a break, and the seventy weeks run Jubilee to Jubilee, 457 BC to AD 34, with the cross in the midst of the last week. Common objections answered.",
-  questions: ["Is the 70th week of Daniel future?", "Is there a gap between the 69th and 70th week?", "Is there a seven-year tribulation?", "Who confirms the covenant in Daniel 9:27?", "Did the seventy weeks end at the cross?"],
-  keywords: ["seventieth week", "70th week", "gap theory", "seven year tribulation", "7 year", "covenant", "dispensationalism", "parenthesis", "church age", "Daniel 9:27", "no gap", "continuum"],
-  refs: ["Daniel 9", "Leviticus 25", "Leviticus 26", "2 Chronicles 36", "Daniel 9:27", "Daniel 9:24"]
+  questions: ["Is the 70th week of Daniel future?", "Is there a gap between the 69th and 70th week?", "Is there a seven-year tribulation?", "Who confirms the covenant in Daniel 9:27?", "Did the seventy weeks end at the cross?", "Is the Jubilee every 49 years or 50 years?", "Is the 457 BC Jubilee circular reasoning?"],
+  keywords: ["seventieth week", "70th week", "gap theory", "seven year tribulation", "7 year", "covenant", "dispensationalism", "parenthesis", "church age", "Daniel 9:27", "no gap", "continuum", "49 years", "50 years", "fiftieth year", "Jubilee cycle", "Pentecost", "Hezekiah", "702 BC", "circular reasoning", "seven sevens"],
+  refs: ["Daniel 9", "Leviticus 25", "Leviticus 26", "2 Chronicles 36", "Daniel 9:27", "Daniel 9:24", "Leviticus 23", "Isaiah 37", "Ezekiel 4", "Leviticus 25:10", "Isaiah 37:30"]
 },
 {
   url: "crucifixion.html", file: "Crucifixion",
   title: "The Crucifixion Date of Jesus",
   sub: "Messiah and Son of God",
   topic: "The Cross",
-  answers: "When was Jesus crucified, AD 30 or AD 33? The evidence weighed side by side: the midst of the week, the length of His ministry, His age, the Passover moon and the scholars on both sides.",
-  questions: ["What year was Jesus crucified?", "Was Jesus crucified in AD 30 or AD 33?", "How old was Jesus at the cross?", "How long was Jesus' ministry?", "What day of the week was the crucifixion?"],
-  keywords: ["crucifixion", "cross", "date", "AD 30", "AD 33", "year", "died", "death of Jesus", "Pilate", "Tiberius", "ministry length", "age", "Passover moon", "April 7"],
-  refs: ["Luke 3", "John 2", "Daniel 9", "Matthew 27"]
+  answers: "When was Jesus crucified, AD 30, AD 31 or AD 33? The evidence weighed side by side: the midst of the week, the length of His ministry, His age, the Passover moon and the scholars on both sides.",
+  questions: ["What year was Jesus crucified?", "Was Jesus crucified in AD 30 or AD 33?", "How old was Jesus at the cross?", "How long was Jesus' ministry?", "What day of the week was the crucifixion?", "Was Jesus crucified in AD 31?", "Does the fall of Sejanus prove AD 33?", "Does the 173,880 days end on Palm Sunday?"],
+  keywords: ["crucifixion", "cross", "date", "AD 30", "AD 33", "year", "died", "death of Jesus", "Pilate", "Tiberius", "ministry length", "age", "Passover moon", "April 7", "AD 31", "Sejanus", "173,880", "360-day year", "444 BC", "Palm Sunday", "forty-six years", "46 years", "standards", "April 25", "April 27"],
+  refs: ["Luke 3", "John 2", "Daniel 9", "Matthew 27", "John 19", "Nehemiah 2", "John 2:20", "Luke 3:1"]
 },
 {
   url: "two-passovers-one-lamb.html", file: "TwoPassoversOneLamb",
@@ -155,9 +155,9 @@ window.CJC_PAPERS = [
   sub: "Daniel's 2,300 Days, the Antichrist of Daniel 8, and the Judgment That Begins at the House of God",
   topic: "Daniel's Prophecies",
   answers: "What are the 2,300 days of Daniel 8, and who is the king of fierce countenance? Daniel 8:14 never says Christ returns; it says the sanctuary is cleansed. The 2,300 counted on one unbroken Jubilee count, and why the king is not Antiochus.",
-  questions: ["What are the 2,300 days in Daniel 8?", "Who is the king of fierce countenance?", "What does unto two thousand and three hundred days mean?", "What is the cleansing of the sanctuary?", "Is Daniel 8 about Antiochus?", "What happened in 1844?", "Where did Satan come from?", "Who is Lucifer?"],
-  keywords: ["2300 days", "2,300", "Daniel 8", "sanctuary cleansed", "king of fierce countenance", "little horn", "Antiochus", "1844", "day of atonement", "judgment", "ram and goat", "antichrist", "Satan", "Lucifer", "devil", "Isaiah 14", "Ezekiel 28", "last days", "abomination that maketh desolate"],
-  refs: ["Daniel 8", "Daniel 9", "Leviticus 16", "Daniel 8:14", "Isaiah 14", "Ezekiel 28"]
+  questions: ["What are the 2,300 days in Daniel 8?", "Who is the king of fierce countenance?", "What does unto two thousand and three hundred days mean?", "What is the cleansing of the sanctuary?", "Is Daniel 8 about Antiochus?", "What happened in 1844?", "Where did Satan come from?", "Who is Lucifer?", "Were the 2,300 days really 1,150 days?", "Did Antiochus fulfill the 2,300 evenings and mornings?"],
+  keywords: ["2300 days", "2,300", "Daniel 8", "sanctuary cleansed", "king of fierce countenance", "little horn", "Antiochus", "1844", "day of atonement", "judgment", "ram and goat", "antichrist", "Satan", "Lucifer", "devil", "Isaiah 14", "Ezekiel 28", "last days", "abomination that maketh desolate", "1150", "1,150", "Maccabees", "Hanukkah", "evenings and mornings", "evening morning", "Antiochus Epiphanes"],
+  refs: ["Daniel 8", "Daniel 9", "Leviticus 16", "Daniel 8:14", "Isaiah 14", "Ezekiel 28", "Genesis 1:5", "Exodus 29"]
 },
 {
   url: "brittle-coalition.html", file: "BrittleCoalition",
